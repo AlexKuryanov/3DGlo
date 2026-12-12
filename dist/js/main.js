@@ -1,0 +1,1 @@
+(()=>{"use strict";console.log('I"m module one!'),console.log('I"m module two!')})();
