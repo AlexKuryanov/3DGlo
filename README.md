@@ -1,1 +1,3 @@
-# learn_webpack
+# 3DGlo
+
+Express course training project
