@@ -28,14 +28,14 @@ const timer = function (deadline) {
     timerSeconds.textContent =
       getTime.seconds < 10 ? '0' + getTime.seconds : getTime.seconds;
 
-    if (getTime.timeRemaining > 0) {
-      setTimeout(updateClock, 1000);
-    } else {
+    if (getTime.timeRemaining <= 0) {
+      clearInterval(intervalId);
       timerHours.textContent = '00';
       timerMinutes.textContent = '00';
       timerSeconds.textContent = '00';
     }
   };
+  const intervalId = setInterval(updateClock, 1000);
   updateClock();
 };
 
