@@ -19,14 +19,15 @@ const timer = function (deadline) {
     };
   };
 
+  const addZero = (value) => {
+    return value < 10 ? '0' + value : value;
+  };
+
   const updateClock = () => {
     let getTime = getTimeRemaining();
-    timerHours.textContent =
-      getTime.hours < 10 ? '0' + getTime.hours : getTime.hours;
-    timerMinutes.textContent =
-      getTime.minutes < 10 ? '0' + getTime.minutes : getTime.minutes;
-    timerSeconds.textContent =
-      getTime.seconds < 10 ? '0' + getTime.seconds : getTime.seconds;
+    timerHours.textContent = addZero(getTime.hours);
+    timerMinutes.textContent = addZero(getTime.minutes);
+    timerSeconds.textContent = addZero(getTime.seconds);
 
     if (getTime.timeRemaining <= 0) {
       clearInterval(intervalId);
